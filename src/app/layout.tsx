@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "./components/page";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <Navbar />
+        <main className="min-h-screen flex flex-col">{children}</main>
+        <footer className="bg-slate-800 mt-auto">
+          <p className="text-center p-4">© 2024 My Next.js App</p>
+        </footer>
       </body>
     </html>
   );
